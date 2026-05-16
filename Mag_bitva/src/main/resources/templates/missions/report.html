@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Отчет ' + ${mission.missionId}">Отчет</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="app-title" th:text="'Отчет ' + ${mission.missionId}">Отчет</div>
+        <div class="app-subtitle" th:text="${format.toUpperCase()}">TEXT</div>
+    </div>
+    <nav class="actions">
+        <a class="button" th:href="@{/missions/{id}(id=${mission.id})}">Миссия</a>
+        <a class="button" th:href="@{/missions}">Архив</a>
+    </nav>
+</header>
+
+<main class="page">
+    <section class="section">
+        <form class="format-form" th:action="@{/missions/{id}/report(id=${mission.id})}" method="get">
+            <label for="format">Формат отчета</label>
+            <select id="format" name="format">
+                <option value="text" th:selected="${format == 'text'}">text</option>
+                <option value="json" th:selected="${format == 'json'}">json</option>
+            </select>
+            <button class="button primary" type="submit">Сформировать</button>
+        </form>
+        <pre class="report-output" th:text="${report}"></pre>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Загрузка миссии</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="app-title">Загрузка миссии</div>
+        <div class="app-subtitle">JSON, YAML, XML, TXT или файл без расширения</div>
+    </div>
+    <nav class="actions">
+        <a class="button" th:href="@{/missions}">Архив</a>
+    </nav>
+</header>
+
+<main class="page narrow">
+    <div th:if="${error}" class="notice error" th:text="${error}"></div>
+
+    <section class="section">
+        <h1>Новая запись</h1>
+        <form class="upload-form" th:action="@{/missions/upload}" method="post" enctype="multipart/form-data">
+            <label for="file">Файл миссии</label>
+            <input id="file" name="file" type="file" required>
+            <button class="button primary" type="submit">Загрузить</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

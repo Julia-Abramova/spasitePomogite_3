@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title != null ? title : 'Ошибка'}">Ошибка</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="app-title" th:text="${title != null ? title : 'Ошибка'}">Ошибка</div>
+        <div class="app-subtitle">Архив миссий</div>
+    </div>
+    <nav class="actions">
+        <a class="button" th:href="@{/missions}">Архив</a>
+    </nav>
+</header>
+<main class="page narrow">
+    <section class="section">
+        <p class="note" th:text="${message != null ? message : 'Запрос не может быть обработан'}"></p>
+    </section>
+</main>
+</body>
+</html>

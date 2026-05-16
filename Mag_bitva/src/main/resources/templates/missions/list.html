@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Архив миссий</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="topbar">
+    <div>
+        <div class="app-title">Архив миссий</div>
+        <div class="app-subtitle">Токийский магический колледж</div>
+    </div>
+    <nav class="actions">
+        <a class="button primary" th:href="@{/missions/upload}">Загрузить миссию</a>
+    </nav>
+</header>
+
+<main class="page">
+    <div th:if="${success}" class="notice success" th:text="${success}"></div>
+    <div th:if="${error}" class="notice error" th:text="${error}"></div>
+
+    <section class="section">
+        <div class="section-header">
+            <h1>Архив</h1>
+            <span class="counter" th:text="${#lists.size(missions)} + ' записей'">0 записей</span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(missions)}" class="empty-state">
+            Архив пуст
+        </div>
+
+        <div th:unless="${#lists.isEmpty(missions)}" class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Код миссии</th>
+                    <th>Дата</th>
+                    <th>Локация</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="mission : ${missions}">
+                    <td th:text="${mission.id}">1</td>
+                    <td class="strong" th:text="${mission.missionId}">M-2024-017</td>
+                    <td th:text="${mission.date != null ? mission.date : '-'}">2024-10-12</td>
+                    <td th:text="${mission.location != null ? mission.location : '-'}">Токио</td>
+                    <td>
+                        <span class="status" th:text="${mission.outcome != null ? mission.outcome : 'UNKNOWN'}">SUCCESS</span>
+                    </td>
+                    <td class="row-actions">
+                        <a th:href="@{/missions/{id}(id=${mission.id})}">Открыть</a>
+                        <a th:href="@{/missions/{id}/report(id=${mission.id})}">Отчет</a>
+                        <form class="inline-form"
+                              th:action="@{/missions/{id}/delete(id=${mission.id})}"
+                              method="post"
+                              onsubmit="return confirm('Удалить миссию из архива?');">
+                            <button class="link-button danger" type="submit">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
